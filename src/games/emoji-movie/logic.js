@@ -2,10 +2,9 @@ import { QUESTIONS } from './questions.js';
 
 export const CATEGORIES = {
   all: 'الكل',
-  international: 'عالمية',
-  popular: 'مشهورة',
-  animated: 'أنيميشن',
-  arabic: 'عربي',
+  classic: 'أفلام مصرية كلاسيكية',
+  modern: 'أفلام مصرية حديثة',
+  series: 'مسلسلات مصرية',
 };
 
 export const DIFFS = {

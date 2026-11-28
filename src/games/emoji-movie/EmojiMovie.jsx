@@ -222,7 +222,7 @@ export default function EmojiMovie() {
             <h2 className="rts-hero__title">فيلم بالإيموجي</h2>
             <div className="emc-hero__emojis" aria-hidden="true">🎬 🍿 🎥</div>
             <p className="rts-hero__sub">
-              فيلم متلخّص في كام إيموجي، وعليك تخمّن اسمه. البنك فيه {QUESTIONS.length} فيلم: عالمي ومشهور وأنيميشن وعربي.
+              فيلم أو مسلسل مصري متلخّص في كام إيموجي، وعليك تخمّن اسمه. البنك فيه {QUESTIONS.length} عمل: أفلام مصرية كلاسيكية وحديثة ومسلسلات مصرية.
             </p>
           </div>
 
@@ -373,7 +373,7 @@ export default function EmojiMovie() {
           </div>
           {over.missed.length > 0 && (
             <div className="emc-missed">
-              <h4>أفلام فاتتك</h4>
+              <h4>أعمال فاتتك</h4>
               <ul>
                 {over.missed.map((m) => <li key={m.id}><span className="emc-missed__e">{m.emojis}</span><b dir="auto">{m.title}</b></li>)}
               </ul>

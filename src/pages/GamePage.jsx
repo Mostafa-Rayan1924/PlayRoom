@@ -18,6 +18,8 @@ import WhoAmI from '../games/who-am-i/WhoAmI.jsx';
 import FactOrFiction from '../games/fact-or-fiction/FactOrFiction.jsx';
 import CouplesQuestions from '../games/couples-questions/CouplesQuestions.jsx';
 import FlagsQuiz from '../games/flags-quiz/FlagsQuiz.jsx';
+import CouplesMatch from '../games/couples-match/CouplesMatch.jsx';
+import PasswordGame from '../games/password-game/PasswordGame.jsx';
 
 export default function GamePage({ gameId }) {
   const game = getGameById(gameId);
@@ -100,6 +102,10 @@ export default function GamePage({ gameId }) {
         <CouplesQuestions />
       ) : game.id === 'flags-quiz' ? (
         <FlagsQuiz />
+      ) : game.id === 'couples-match' ? (
+        <CouplesMatch />
+      ) : game.id === 'password-game' ? (
+        <PasswordGame />
       ) : (
         <ComingSoon game={game} />
       )}
