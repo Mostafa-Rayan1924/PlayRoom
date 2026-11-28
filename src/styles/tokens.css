@@ -1,0 +1,83 @@
+:root {
+  /* الألوان الأساسية */
+  --bg: #0b0b12;
+  --bg-soft: #0e0e17;
+  --bg-elevated: #12121c;
+  --panel: rgba(23, 23, 35, 0.72);
+  --panel-solid: #15151f;
+
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  --text: #f4f2fb;
+  --text-muted: #a7a3bb;
+  --text-dim: #7a7690;
+
+  --accent: #8b5cf6;
+  --accent-strong: #a78bfa;
+  --accent-deep: #6d28d9;
+  --accent-soft: rgba(139, 92, 246, 0.14);
+  --accent-glow: rgba(139, 92, 246, 0.42);
+
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+
+  /* الشكل */
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.28);
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 30px 70px -30px rgba(0, 0, 0, 0.85);
+
+  /* الخطوط */
+  --font-sans: 'Cairo', 'Noto Kufi Arabic', 'Noto Sans Arabic', 'Segoe UI', Tahoma, 'Helvetica Neue', system-ui,
+    -apple-system, sans-serif;
+  --font-display: 'Cairo', 'Noto Kufi Arabic', 'Noto Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
+
+  /* القياسات */
+  --maxw: 1200px;
+  --nav-h: 72px;
+  --gutter: 24px;
+
+  /* الحركة — بتتغير من الإعدادات */
+  --hover-lift: -6px;
+  --hover-scale: 1.01;
+  --anim: 220ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+html[data-anim='reduced'] {
+  --hover-lift: -2px;
+  --hover-scale: 1;
+  --anim: 120ms;
+  --accent-glow: rgba(139, 92, 246, 0.22);
+}
+
+html[data-anim='off'] {
+  --hover-lift: 0px;
+  --hover-scale: 1;
+  --anim: 0ms;
+  --accent-glow: transparent;
+}
+
+html[data-anim='off'] *,
+html[data-anim='off'] *::before,
+html[data-anim='off'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --hover-lift: 0px;
+    --hover-scale: 1;
+    --anim: 80ms;
+  }
+}
