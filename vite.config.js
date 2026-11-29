@@ -14,11 +14,13 @@ const previewProxy = {
 export default defineConfig({
   plugins: [react()],
   server: {
+    host: true, // يسمح للموبايل على نفس الواي فاي يفتح اللعبة
     port: 5173,
     open: false,
     proxy: previewProxy,
   },
   preview: {
+    host: true,
     port: 4173,
     proxy: previewProxy,
   },

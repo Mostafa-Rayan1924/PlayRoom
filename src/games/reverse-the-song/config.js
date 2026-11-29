@@ -11,8 +11,10 @@ export const SOUNDCLOUD_RESOLVE_ENDPOINT = 'https://api-v2.soundcloud.com/resolv
 /**
  * مقاطع المعاينة الرسمية (٣٠ ثانية) اللي Apple بتنشرها للعامة عن طريق iTunes Search API.
  * المتصفح بيجيبها وقت اللعب بس (مفيش تنزيل ولا تخزين ولا تضمين في المشروع).
- * السيرفر بتاع Apple مابيسمحش بـ CORS، فبنعدّيها على بروكسي vite المحلي (/itunes-audio) وده شغال مع
- * npm run dev و npm run preview. لو عايز تقفلها خالص خلّيها false وهتفضل الأغاني "محتاجة صوت" لحد ما ترفع ملفاتك.
+ * سيرفر Apple بيرجّع CORS مفتوح، فبنجيبها مباشرة (شغّال في أي نسخة static زي Vercel). بروكسي vite احتياطي لوضع التطوير بس. لو عايز تقفلها خالص خلّيها false وهتفضل الأغاني "محتاجة صوت" لحد ما ترفع ملفاتك.
  */
 export const ENABLE_APPLE_PREVIEWS = true;
 export const PREVIEW_PROXY_PREFIX = '/itunes-audio';
+
+/** المصدر المباشر لمعاينات Apple (بيرجّع CORS مفتوح). البروكسي فوق احتياطي في وضع التطوير. */
+export const PREVIEW_DIRECT_BASE = 'https://audio-ssl.itunes.apple.com';

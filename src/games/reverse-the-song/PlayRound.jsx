@@ -23,6 +23,7 @@ export default function PlayRound({ song, session, prefs, onPrefs, onFinish, onL
   const practice = session.mode === 'practice';
   const [phase, setPhase] = useState('loading'); // loading | ready
   const [playing, setPlaying] = useState(false);
+  const [blocked, setBlocked] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(session.timer);
   const [answer, setAnswer] = useState('');
   const [hints, setHints] = useState(0);
@@ -57,7 +58,8 @@ export default function PlayRound({ song, session, prefs, onPrefs, onFinish, onL
         setPhase('ready');
         deadlineRef.current = Date.now() + session.timer * 1000;
         setPlaying(true);
-        playBuffer(clip.buffer, () => setPlaying(false));
+        const ok = await playBuffer(clip.buffer, () => setPlaying(false));
+        if (!cancelled) setBlocked(!ok);
       } catch (e) {
         if (!cancelled) onLoadFail(e);
       }
@@ -84,11 +86,12 @@ export default function PlayRound({ song, session, prefs, onPrefs, onFinish, onL
     return () => clearInterval(id);
   }, [phase, practice, finish]);
 
-  const replay = () => {
+  const replay = async () => {
     if (!bufferRef.current) return;
     ensureContext();
     setPlaying(true);
-    playBuffer(bufferRef.current, () => setPlaying(false));
+    const ok = await playBuffer(bufferRef.current, () => setPlaying(false));
+    setBlocked(!ok);
   };
   const stop = () => {
     stopPlayback();
@@ -128,6 +131,16 @@ export default function PlayRound({ song, session, prefs, onPrefs, onFinish, onL
           <p className="rts-player__title">
             {phase === 'loading' ? 'بنجهّز المقطع ونقلبه…' : playing ? 'شغّال بالمقلوب 🎧' : 'المقطع وقف'}
           </p>
+          {blocked ? (
+            <p className="rts-warn" role="status">
+              الموبايل منع التشغيل التلقائي. اضغط ▶ «شغّل» عشان تسمع (ولو مفيش صوت، شوف إن الموبايل مش صامت).
+            </p>
+          ) : null}
+          {phase === 'loading' ? (
+            <Button variant="ghost" size="sm" onClick={() => onLoadFail(new Error('تخطّيتها بإيدك'))}>
+              تخطّي الأغنية دي
+            </Button>
+          ) : null}
           <div className="rts-player__buttons">
             <Button
               variant="secondary"

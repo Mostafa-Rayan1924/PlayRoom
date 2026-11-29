@@ -150,7 +150,7 @@ export default function ReverseTheSong() {
         setSession(next);
       }
       if (failStreak.current >= 8) {
-        setNotice('الصوت مابيشتغلش لعدة أغاني ورا بعض. اتأكد من النت ومن بروكسي المعاينة، أو ارفع ملفاتك.');
+        setNotice('الصوت مابيشتغلش لعدة أغاني ورا بعض. اتأكد من اتصال النت وجرّب تاني بعد شوية، أو ارفع ملفاتك من تبويب «استيراد ورفع».');
         setView('intro');
         setSaved(loadSession());
         setSession(null);
