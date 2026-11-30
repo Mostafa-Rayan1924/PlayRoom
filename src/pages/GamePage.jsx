@@ -19,6 +19,13 @@ import FactOrFiction from '../games/fact-or-fiction/FactOrFiction.jsx';
 import CouplesQuestions from '../games/couples-questions/CouplesQuestions.jsx';
 import FlagsQuiz from '../games/flags-quiz/FlagsQuiz.jsx';
 import CouplesMatch from '../games/couples-match/CouplesMatch.jsx';
+import EgyptFootball from '../games/egypt-football/EgyptFootball.jsx';
+import FootballCareer from '../games/football-career/FootballCareer.jsx';
+import Game2048 from '../games/game-2048/Game2048.jsx';
+import WordleAr from '../games/wordle-ar/WordleAr.jsx';
+import Minesweeper from '../games/minesweeper/Minesweeper.jsx';
+import MathRush from '../games/math-rush/MathRush.jsx';
+import MiniArcade from '../games/mini-arcade/MiniArcade.jsx';
 import PasswordGame from '../games/password-game/PasswordGame.jsx';
 
 export default function GamePage({ gameId }) {
@@ -106,6 +113,20 @@ export default function GamePage({ gameId }) {
         <CouplesMatch />
       ) : game.id === 'password-game' ? (
         <PasswordGame />
+      ) : game.id === 'egypt-football' ? (
+        <EgyptFootball />
+      ) : game.id === 'football-career' ? (
+        <FootballCareer />
+      ) : game.id === 'game-2048' ? (
+        <Game2048 />
+      ) : game.id === 'wordle-ar' ? (
+        <WordleAr />
+      ) : game.id === 'minesweeper' ? (
+        <Minesweeper />
+      ) : game.id === 'math-rush' ? (
+        <MathRush />
+      ) : game.id === 'mini-arcade' ? (
+        <MiniArcade />
       ) : (
         <ComingSoon game={game} />
       )}

@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import { move, canMove, emptyBoard } from './logic.js';
+
+let b = emptyBoard();
+b[0] = [2, 2, 2, 2];
+let r = move(b, 'left');
+assert.deepEqual(r.board[0], [4, 4, 0, 0]);
+assert.equal(r.gain, 8);
+b = emptyBoard();
+b[0] = [4, 2, 2, 0];
+r = move(b, 'right');
+assert.deepEqual(r.board[0], [0, 0, 4, 4]);
+b = emptyBoard();
+b[0][1] = 2; b[1][1] = 2; b[3][1] = 4;
+r = move(b, 'up');
+assert.deepEqual([r.board[0][1], r.board[1][1], r.board[2][1]], [4, 4, 0]);
+r = move(b, 'down');
+assert.deepEqual([r.board[2][1], r.board[3][1]], [4, 4]);
+assert.equal(move(emptyBoard(), 'left').moved, false);
+const full = [[2, 4, 2, 4], [4, 2, 4, 2], [2, 4, 2, 4], [4, 2, 4, 2]];
+assert.equal(canMove(full), false);
+console.log('OK 2048');
